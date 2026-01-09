@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<div  border="2px red">
+   <h1>THANOOJ</h1> 
+   <h2>TODOLIST</h2>
+   <input type="text" id="inpu" placeholder="Enter the task">
+   <button onclick="add()">add</button>
+   <ul id="ab"></ul>
+</div>
+   <body>
+
+   <script>
+
+    var arr=["a"]
+var i=0
+    function add()
+    {
+
+    var b= document.getElementById("inpu").value
+    arr[i++]=b
+    console.log(arr[0])
+    getting()
+    }
+    function getting()
+    {    
+       
+        document.getElementById("ab").innerHTML=""
+        document.getElementById("inpu").value=""
+        arr.forEach(function(elonmusk){
+ var list=document.getElementById("ab")
+  let c=elonmusk
+ if(c)
+ {
+    
+ var empt=document.createElement("li")
+ empt.innerHTML=elonmusk+"dhoni()"
+ list.appendChild(empt)
+ function dhoni()
+ {
+ <button id='newbtn'  onclick='del()'>disable</button>
+ newbtn.addEventlistener("click", function(c) { del(c) })
+ }
+ 
+ 
+
+
+ 
+ }
+    })
+   
+    
+    }
+
+    function del(c)
+    {
+      var  e =arr.indexof(c)
+     arr.splice(e,1)
+
+        getting()
+    }
+
+   </script>
+</body>
+</html>
