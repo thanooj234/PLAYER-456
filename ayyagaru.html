@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ecom Cart</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+
+    <style>
+        body { font-family: Arial; }
+        #ecom { display: flex; }
+        #products { width: 70%; display: flex; flex-wrap: wrap; }
+        #products div {
+            width: 160px;
+            margin: 6px;
+            padding: 8px;
+            text-align: center;
+            box-shadow: 1px 1px 4px;
+        }
+        #products img { width: 100%; height: 120px; }
+
+        #cart { width: 30%; border: 1px solid; padding: 10px; }
+        #cart img { width: 40px; vertical-align: middle; }
+        button { margin: 2px; }
+    </style>
+</head>
+
+<body>
+
+<h3 style="text-align:center">PRODUCTS</h3>
+
+<div id="ecom">
+    <div id="products"></div>
+
+    <div id="cart">
+        <h3 style="text-align:center">Cart</h3>
+        <ul id="cartlist"></ul>
+        <h4>Total: ₹ <span id="total">0</span></h4>
+    </div>
+</div>
+
+<script>
+    var cartItems = [];
+    var totalAmount = 0;
+
+    // ---------------- SHOW PRODUCTS ----------------
+    function showProducts(products) {
+        products.forEach(function (p) {
+
+            var div = document.createElement("div");
+
+            var img = document.createElement("img");
+            img.src = p.thumbnail;
+            div.appendChild(img);
+
+            var h4 = document.createElement("h4");
+            h4.innerText = p.title;
+            div.appendChild(h4);
+
+            var price = document.createElement("p");
+            price.innerText = "₹ " + p.price;
+            div.appendChild(price);
+
+            var btn = document.createElement("button");
+            btn.innerText = "ADD TO CART";
+            btn.onclick = function () {
+                addToCart(p);
+            };
+
+            div.appendChild(btn);
+            document.getElementById("products").appendChild(div);
+        });
+    }
+
+    // ---------------- ADD TO CART ----------------
+    function addToCart(product) {
+
+        var alreadyAdded = false;
+
+        cartItems.forEach(function (item) {
+            if (item.id === product.id) {
+                alreadyAdded = true;
+            }
+        });
+
+        if (alreadyAdded) {
+            return;
+        }
+
+        var item = {
+            id: product.id,
+            price: product.price,
+            qty: 1
+        };
+
+        cartItems.push(item);
+        createCartItem(product, item);
+        updateTotal(product.price);
+    }
+
+    // ---------------- CREATE CART ITEM ----------------
+   function createCartItem(product, item) {
+
+    // Create list item
+    var li = document.createElement("li");
+
+    // Product image
+    var img = document.createElement("img");
+    img.src = product.thumbnail;
+    li.appendChild(img);
+
+    // Text for product name, qty, and price
+    var info = document.createElement("span");
+    info.innerText = product.title + " | Qty: " + item.qty + " | ₹" + item.price;
+    li.appendChild(info);
+
+    // Minus button
+    var minus = document.createElement("button");
+    minus.innerText = "-";
+    minus.onclick = function () {
+        if (item.qty > 1) {
+            item.qty--;
+            info.innerText = product.title + " | Qty: " + item.qty + " | ₹" + (item.qty * item.price);
+            updateTotal(-item.price);
+        }
+    };
+    li.appendChild(minus);
+
+    // Plus button
+    var plus = document.createElement("button");
+    plus.innerText = "+";
+    plus.onclick = function () {
+        item.qty++;
+        info.innerText = product.title + " | Qty: " + item.qty + " | ₹" + (item.qty * item.price);
+        updateTotal(item.price);
+    };
+    li.appendChild(plus);
+
+    // Add item to cart list
+    document.getElementById("cartlist").appendChild(li);
+}
+
+    // ---------------- TOTAL ----------------
+    function updateTotal(amount) {
+        totalAmount = totalAmount + amount;
+        document.getElementById("total").innerText = totalAmount;
+    }
+
+    // ---------------- API ----------------
+    axios.get("https://dummyjson.com/products?limit=15")
+        .then(function (res) {
+            showProducts(res.data.products);
+        });
+</script>
+
+</body>
+</html>
